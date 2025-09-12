@@ -10,19 +10,46 @@ const ComponentsDemo = () => {
   const [theme, setTheme] = useState('blue');
 
   // Simple Function Component
-  const WelcomeMessage = ({ user, count, theme }) => (
-    <div className={`p-4 bg-${theme === 'dark' ? 'gray' : 'green'}-100 dark:bg-${theme === 'dark' ? 'gray' : 'green'}-900/20 rounded-lg border border-${theme === 'dark' ? 'gray' : 'green'}-200 dark:border-${theme === 'dark' ? 'gray' : 'green'}-600`}>
-      <h4 className={`font-semibold text-${theme === 'dark' ? 'gray' : 'green'}-800 dark:text-${theme === 'dark' ? 'gray' : 'green'}-200 flex items-center`}>
-        <span className="text-2xl mr-2">👋</span>
-        Welcome, {user.name}!
-      </h4>
-      <div className={`text-${theme === 'dark' ? 'gray' : 'green'}-600 dark:text-${theme === 'dark' ? 'gray' : 'green'}-400 text-sm mt-2 space-y-1`}>
-        <p><strong>Level:</strong> {user.level}</p>
-        <p><strong>Points:</strong> {user.points}</p>
-        <p><strong>Button clicks:</strong> {count}</p>
+  const WelcomeMessage = ({ user, count, theme }) => {
+    const themeStyles = {
+      blue: {
+        container: 'p-4 bg-blue-100 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-600',
+        title: 'font-semibold text-blue-800 dark:text-blue-200 flex items-center',
+        content: 'text-blue-600 dark:text-blue-400 text-sm mt-2 space-y-1'
+      },
+      green: {
+        container: 'p-4 bg-green-100 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-600',
+        title: 'font-semibold text-green-800 dark:text-green-200 flex items-center',
+        content: 'text-green-600 dark:text-green-400 text-sm mt-2 space-y-1'
+      },
+      purple: {
+        container: 'p-4 bg-purple-100 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-600',
+        title: 'font-semibold text-purple-800 dark:text-purple-200 flex items-center',
+        content: 'text-purple-600 dark:text-purple-400 text-sm mt-2 space-y-1'
+      },
+      dark: {
+        container: 'p-4 bg-gray-100 dark:bg-gray-900/20 rounded-lg border border-gray-200 dark:border-gray-600',
+        title: 'font-semibold text-gray-800 dark:text-gray-200 flex items-center',
+        content: 'text-gray-600 dark:text-gray-400 text-sm mt-2 space-y-1'
+      }
+    };
+
+    const currentTheme = themeStyles[theme] || themeStyles.green;
+
+    return (
+      <div className={currentTheme.container}>
+        <h4 className={currentTheme.title}>
+          <span className="text-2xl mr-2">👋</span>
+          Welcome, {user.name}!
+        </h4>
+        <div className={currentTheme.content}>
+          <p><strong>Level:</strong> {user.level}</p>
+          <p><strong>Points:</strong> {user.points}</p>
+          <p><strong>Button clicks:</strong> {count}</p>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
   
   // Button Component with different variants
   const ActionButton = ({ onClick, children, variant = 'primary', size = 'md', disabled = false, icon: Icon }) => {
@@ -53,18 +80,45 @@ const ComponentsDemo = () => {
   };
 
   // Stats Card Component
-  const StatsCard = ({ title, value, description, color = 'blue', icon: Icon }) => (
-    <div className={`p-4 bg-white dark:bg-gray-800 rounded-lg border-l-4 border-${color}-500 shadow-sm`}>
-      <div className="flex items-center justify-between">
-        <div>
-          <h5 className="text-sm font-medium text-gray-600 dark:text-gray-400">{title}</h5>
-          <p className={`text-2xl font-bold text-${color}-600 dark:text-${color}-400`}>{value}</p>
-          <p className="text-xs text-gray-500 mt-1">{description}</p>
+  const StatsCard = ({ title, value, description, color = 'blue', icon: Icon }) => {
+    const colorStyles = {
+      blue: {
+        border: 'border-l-4 border-blue-500',
+        text: 'text-blue-600 dark:text-blue-400',
+        icon: 'text-blue-400'
+      },
+      green: {
+        border: 'border-l-4 border-green-500',
+        text: 'text-green-600 dark:text-green-400',
+        icon: 'text-green-400'
+      },
+      purple: {
+        border: 'border-l-4 border-purple-500',
+        text: 'text-purple-600 dark:text-purple-400',
+        icon: 'text-purple-400'
+      },
+      red: {
+        border: 'border-l-4 border-red-500',
+        text: 'text-red-600 dark:text-red-400',
+        icon: 'text-red-400'
+      }
+    };
+
+    const currentColor = colorStyles[color] || colorStyles.blue;
+
+    return (
+      <div className={`p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm ${currentColor.border}`}>
+        <div className="flex items-center justify-between">
+          <div>
+            <h5 className="text-sm font-medium text-gray-600 dark:text-gray-400">{title}</h5>
+            <p className={`text-2xl font-bold ${currentColor.text}`}>{value}</p>
+            <p className="text-xs text-gray-500 mt-1">{description}</p>
+          </div>
+          {Icon && <Icon className={`w-8 h-8 ${currentColor.icon}`} />}
         </div>
-        {Icon && <Icon className={`w-8 h-8 text-${color}-400`} />}
       </div>
-    </div>
-  );
+    );
+  };
 
   // User Profile Component with complex props
   const UserProfile = ({ user, onUpdate, editable = false }) => {
